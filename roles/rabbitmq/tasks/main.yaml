@@ -1,0 +1,26 @@
+- name: copy rabbitmq repo
+  ansible.builtin.copy:
+  src: rabbitmq.repo
+  dest: /etc/yum.repos.d/rabbitmq.repo
+
+- name: Install Rabbitmq
+  ansible.builtin.package:
+  name: rabbitmq-server
+  state: present
+
+- name: Start & Enable Rabbitmq
+  ansible.builtin.service:
+  name: rabbitmq-server
+  state: started
+  enabled: yes
+
+- name: create rabbitmq user
+  community.rabbitmq.rabbitmq_user:
+  user: "{{ rabbitmq_user }}"
+  password: "{{ rabbitmq_password }}"
+  permissions:
+    - vhost: /
+      configure_priv: .*
+      read_priv: .*
+      write_priv: .*
+  state: present

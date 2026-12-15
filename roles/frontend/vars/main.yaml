@@ -1,0 +1,5 @@
+CATALOGUE_HOST: catalogue.sivarobots.shop
+USER_HOST: user.sivarobots.shop
+CART_HOST: cart.sivarobots.shop
+SHIPPING_HOST: shipping.sivarobots.shop
+PAYMENT_HOST: payment.sivarobots.shop

@@ -1,0 +1,3 @@
+CART_HOST: cart.sivarobots.shop
+USER_HOST: user.sivarobots.shop
+RABBITMQ_HOST: rabbitmq.sivarobots.shop

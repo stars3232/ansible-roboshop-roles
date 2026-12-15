@@ -1,0 +1,12 @@
+- name: Install maven
+  ansible.builtin.package:
+  name: maven
+  state: present
+
+- name: Download dependencies
+  ansible.builtin.command: mvn clean package
+  args:
+  chdir: /app
+
+- name: Rename shipping.jar file
+  ansible.builtin.command: mv /app/target/shipping-1.0.jar /app/shipping.jar

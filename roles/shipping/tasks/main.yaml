@@ -1,0 +1,45 @@
+- name: app-setup
+  include_role:
+   name: common
+   tasks_from: app-setup
+
+- name: install PyMySQL and cryptography 
+  ansible.builtin.pip:
+  name: "{{ item }}"
+  executable: pip3.9
+  loop:
+  - cryptography
+  - PyMySQL
+
+- name: maven-setup
+  include_role:
+   name: common
+   tasks_from: maven-setup
+
+- name: systemd-setup
+  include_role:
+   name: common
+   tasks_from: systemd-setup
+
+- name: Install mysql
+  ansible.builtin.package:
+  name: mysql
+  state: present
+
+- name: import data
+  community.mysql.mysql_db:
+  name: all
+  login_user: root
+  login_password: RoboShop@1
+  login_host: mysql.sivarobots.shop
+  state: import
+  target: "{{ item }}"
+  loop:
+  - /app/db/schema.sql
+  - /app/db/app-user.sql
+  - /app/db/master-data.sql
+
+- name: restart shipping
+  ansible.builtin.service:
+  state: restarted
+  name: shipping
