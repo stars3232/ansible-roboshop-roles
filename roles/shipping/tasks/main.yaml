@@ -5,8 +5,8 @@
 
 - name: install PyMySQL and cryptography 
   ansible.builtin.pip:
-  name: "{{ item }}"
-  executable: pip3.9
+   name: "{{ item }}"
+   executable: pip3.9
   loop:
   - cryptography
   - PyMySQL
@@ -23,17 +23,17 @@
 
 - name: Install mysql
   ansible.builtin.package:
-  name: mysql
-  state: present
+   name: mysql
+   state: present
 
 - name: import data
   community.mysql.mysql_db:
-  name: all
-  login_user: root
-  login_password: RoboShop@1
-  login_host: mysql.sivarobots.shop
-  state: import
-  target: "{{ item }}"
+   name: all
+   login_user: root
+   login_password: RoboShop@1
+   login_host: mysql.sivarobots.shop
+   state: import
+   target: "{{ item }}"
   loop:
   - /app/db/schema.sql
   - /app/db/app-user.sql
@@ -41,5 +41,5 @@
 
 - name: restart shipping
   ansible.builtin.service:
-  state: restarted
-  name: shipping
+   state: restarted
+   name: shipping
