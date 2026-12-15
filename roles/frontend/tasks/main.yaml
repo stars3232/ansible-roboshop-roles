@@ -37,7 +37,7 @@
     remote_src: yes
 
 - name: remove default nginx conf
-  ansible.builtin.file:
+  ansible.builtin.template:
     path: /etc/nginx/nginx.conf
     state: absent
 
