@@ -1,7 +1,7 @@
 - name: Install python packages
   ansible.builtin.package:
-  name: "{{ item }}"
-  state: present 
+   name: "{{ item }}"
+   state: present 
   loop:
   - python3
   - gcc
@@ -10,4 +10,4 @@
 - name: Download dependencies
   ansible.builtin.command: pip3 install -r requirements.txt
   args:
-  chdir: /app
+   chdir: /app
