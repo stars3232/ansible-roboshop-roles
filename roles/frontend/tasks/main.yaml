@@ -37,12 +37,12 @@
     remote_src: yes
 
 - name: remove default nginx conf
-  ansible.builtin.template:
+  ansible.builtin.file:
     path: /etc/nginx/nginx.conf
     state: absent
 
 - name: Copy nginx.conf file
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: nginx.conf
     dest: /etc/nginx/nginx.conf.j2
   notify:
